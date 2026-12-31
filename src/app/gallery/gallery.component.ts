@@ -1,4 +1,8 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 declare var lightGallery: any;
 
@@ -15,8 +19,36 @@ export interface GalleryItem {
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.css']
 })
-export class GalleryComponent {
+export class GalleryComponent implements AfterViewInit, OnDestroy {
   @ViewChild('photoDialog') photoDialogRef!: ElementRef<HTMLDialogElement>;
+  private gsapCtx?: gsap.Context;
+
+  constructor(private el: ElementRef<HTMLElement>) {}
+
+  ngAfterViewInit(): void {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    this.gsapCtx = gsap.context(() => {
+      gsap.from('.bento-card', {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.bento-grid',
+          start: 'top 88%',
+          once: true
+        }
+      });
+    }, this.el.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.gsapCtx?.revert();
+  }
 
   items: GalleryItem[] = [
     {

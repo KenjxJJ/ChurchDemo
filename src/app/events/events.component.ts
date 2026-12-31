@@ -1,5 +1,9 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EventService } from './events.service';
+
+gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   standalone: false,
@@ -7,7 +11,7 @@ import { EventService } from './events.service';
   templateUrl: './events.component.html',
   styleUrls: ['events.component.css']
 })
-export class EventsComponent implements OnInit {
+export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('eventDialog') eventDialogRef!: ElementRef<HTMLDialogElement>;
 
   evts: any[] = [];
@@ -16,11 +20,37 @@ export class EventsComponent implements OnInit {
   categories = ['All', 'Conference', 'Worship', 'Outreach', 'Baptism'];
   activeEvent: any = null;
   rsvpedTitles = new Set<string>();
+  private gsapCtx?: gsap.Context;
 
-  constructor(private events: EventService) {}
+  constructor(private events: EventService, private el: ElementRef<HTMLElement>) {}
 
   ngOnInit(): void {
     this.evts = this.events.getEvents();
+  }
+
+  ngAfterViewInit(): void {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    this.gsapCtx = gsap.context(() => {
+      gsap.from('.event-card', {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.events-grid',
+          start: 'top 88%',
+          once: true
+        }
+      });
+    }, this.el.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.gsapCtx?.revert();
   }
 
   get filteredEvents(): any[] {
