@@ -5,8 +5,8 @@
 .site-footer {
   background-color: var(--bg-deep);
   color: #e6e2da;
-  padding-block: clamp(3.5rem, 7vw, 5.5rem) 2.5rem;
-  margin-block-start: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(4rem, 8vw, 6.5rem) 2.75rem;
+  margin-block-start: clamp(5rem, 8vw, 7.5rem);
 }
 
 .footer-grid {

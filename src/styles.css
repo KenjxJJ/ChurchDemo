@@ -44,22 +44,22 @@ h1, h2, h3, .font-display {
 .page-shell {
   max-inline-size: 1200px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+  padding-inline: clamp(1.5rem, 6vw, 4.5rem);
 }
 
-/* Standardized editorial page headers & card rhythm */
+/* Standardized editorial page headers & deep breathing rhythm */
 :is(.about-hero, .work-header, .events-header, .gallery-header, .contact-header) {
-  margin-block-end: clamp(2.75rem, 5vw, 4rem);
+  margin-block-end: clamp(3.5rem, 6.5vw, 5.25rem);
 }
 
 :is(.about-hero, .work-header, .events-header, .gallery-header, .contact-header) h1 {
-  font-size: clamp(2.4rem, 4.8vw, 3.65rem);
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
   line-height: 1.08;
-  margin-block: 0 0.75rem;
+  margin-block: 0 1rem;
 }
 
 :is(.about-page, .work-page, .events-page, .gallery-page, .contact-page) {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 .eyebrow {

@@ -19,6 +19,9 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "aot": true,
+            "optimization": {
+              "fonts": false
+            },
             "assets": [
               "src/favicon.ico",
               "src/_redirects",
