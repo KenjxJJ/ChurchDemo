@@ -8,10 +8,10 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
   images: string[]  = [
-    '../../assets/img/img_11.jpg',
-    '../../assets/img/img_12.jpg',
-    '../../assets/img/img_13.jpg',
-    '../../assets/img/img_14.jpg'
+    'assets/img/img_11.jpg',
+    'assets/img/img_12.jpg',
+    'assets/img/img_13.jpg',
+    'assets/img/img_14.jpg'
   ];
 
   constructor() { }

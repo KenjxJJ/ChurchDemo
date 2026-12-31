@@ -1,9 +1,9 @@
 <!-- Hero Section -->
 <section class="hero-section">
-  <ngb-carousel *ngIf="images" [interval]="6000" [pauseOnHover]="true">
+  <ngb-carousel *ngIf="images" [interval]="6000" [pauseOnHover]="true" [showNavigationArrows]="false" [showNavigationIndicators]="true">
     <ng-template ngbSlide>
       <div class="hero-slide">
-        <img [src]="images[0]" alt="Worship music gathering" class="hero-img">
+        <img [src]="images[0]" alt="Worship music gathering" class="hero-img" loading="eager">
         <div class="hero-scrim"></div>
       </div>
       <div class="carousel-caption hero-caption">
@@ -19,7 +19,7 @@
 
     <ng-template ngbSlide>
       <div class="hero-slide">
-        <img [src]="images[1]" alt="Church community fellowship" class="hero-img">
+        <img [src]="images[1]" alt="Church community fellowship" class="hero-img" loading="eager">
         <div class="hero-scrim"></div>
       </div>
       <div class="carousel-caption hero-caption">
@@ -35,7 +35,7 @@
 
     <ng-template ngbSlide>
       <div class="hero-slide">
-        <img [src]="images[2]" alt="Moment of worship" class="hero-img">
+        <img [src]="images[2]" alt="Moment of worship" class="hero-img" loading="eager">
         <div class="hero-scrim"></div>
       </div>
       <div class="carousel-caption hero-caption">
@@ -51,7 +51,7 @@
 
     <ng-template ngbSlide>
       <div class="hero-slide">
-        <img [src]="images[3]" alt="Teaching the Word" class="hero-img">
+        <img [src]="images[3]" alt="Teaching the Word" class="hero-img" loading="eager">
         <div class="hero-scrim"></div>
       </div>
       <div class="carousel-caption hero-caption">
