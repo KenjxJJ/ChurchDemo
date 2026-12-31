@@ -39,7 +39,7 @@
 }
 
 .navbar-toggler {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.5rem;
   margin-inline-start: auto;
@@ -66,7 +66,7 @@
 
 @media (min-width: 992px) {
   .navbar-toggler {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -138,6 +138,10 @@
 }
 
 @media (max-width: 991.98px) {
+  .navbar-toggler {
+    display: inline-flex;
+  }
+
   .navbar-collapse {
     flex-basis: 100%;
     padding-block: 0.75rem 0.35rem;
