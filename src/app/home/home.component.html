@@ -107,51 +107,59 @@
   </div>
 </section>
 
-<!-- Welcome & Ministry Split Section -->
-<section class="page-shell home-editorial">
-  <div class="intro-banner">
-    <span class="eyebrow">A Place for Every Believer</span>
-    <h2>Welcome to our page</h2>
-    <p>
-      Ps. Jones is glad to share his passion for Christ with you, dear visitor. He is the lead pastor who teaches everything a Christian ought to know and walk in daily life. This is a virtual church—the right place for every believer in Christ Jesus.
-    </p>
-  </div>
+<!-- Welcome & Ministry Split Section with Three.js Dust & Pinned Squeeze Text -->
+<section #editorialSection class="home-editorial-wrap">
+  <canvas #dustCanvas class="dust-canvas" aria-hidden="true"></canvas>
 
-  <div class="ministry-grid">
-    <article class="ministry-card">
-      <span class="eyebrow">Global Calling</span>
-      <h2>The Ministry</h2>
-      <p>
-        Ps. Jones was called upon by God to preach the gospel of Christ Jesus to all nations in the world. He is serving along with many ministers on site and others virtually from Africa, Europe, and Asia. He has partnered with many churches in order for this vision to come to pass.
-      </p>
-      <p>
-        From online videos and conferences to live music and community #GiveAHand outreach, every person is Christ's Ambassador. Our work is meant to change the lives of people, with focus onto Christ Jesus Himself.
-      </p>
-      <div class="ministry-links">
-        <a routerLink="/about" class="btn-church-outline">Read Our Foundation</a>
-        <a routerLink="/our_work" class="btn-church-outline">See Our Impact</a>
+  <div class="page-shell home-editorial">
+    <div class="story-layout">
+      <div class="story-pin-col">
+        <div class="intro-banner">
+          <span class="eyebrow">A Place for Every Believer</span>
+          <h2 class="squeeze-heading">Welcome to our page</h2>
+          <p>
+            Ps. Jones is glad to share his passion for Christ with you, dear visitor. He is the lead pastor who teaches everything a Christian ought to know and walk in daily life. This is a virtual church—the right place for every believer in Christ Jesus.
+          </p>
+          <div class="ministry-links">
+            <a routerLink="/about" class="btn-church-outline">Read Our Foundation</a>
+            <a routerLink="/our_work" class="btn-church-outline">See Our Impact</a>
+          </div>
+        </div>
       </div>
-    </article>
 
-    <aside class="recent-event-card">
-      <div class="recent-event-head">
-        <span class="eyebrow">Watch &amp; Listen</span>
-        <h3>Recent Event</h3>
+      <div class="story-cards-col">
+        <article class="ministry-card story-card-reveal">
+          <span class="eyebrow">Global Calling</span>
+          <h2>The Ministry</h2>
+          <p>
+            Ps. Jones was called upon by God to preach the gospel of Christ Jesus to all nations in the world. He is serving along with many ministers on site and others virtually from Africa, Europe, and Asia. He has partnered with many churches in order for this vision to come to pass.
+          </p>
+          <p>
+            From online videos and conferences to live music and community #GiveAHand outreach, every person is Christ's Ambassador. Our work is meant to change the lives of people, with focus onto Christ Jesus Himself.
+          </p>
+        </article>
+
+        <aside class="recent-event-card story-card-reveal">
+          <div class="recent-event-head">
+            <span class="eyebrow">Watch &amp; Listen</span>
+            <h3>Recent Event</h3>
+          </div>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/SC5ROke_WMc"
+              title="Recent Church Demo Event Video"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="recent-event-foot">
+            <span>Join our next live gathering or conference</span>
+            <a routerLink="/events">All Events &rarr;</a>
+          </div>
+        </aside>
       </div>
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/SC5ROke_WMc"
-          title="Recent Church Demo Event Video"
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="recent-event-foot">
-        <span>Join our next live gathering or conference</span>
-        <a routerLink="/events">All Events &rarr;</a>
-      </div>
-    </aside>
+    </div>
   </div>
 </section>
 
