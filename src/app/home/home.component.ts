@@ -20,4 +20,8 @@ export class HomeComponent implements OnInit {
   ngOnInit() {
   }
 
+  scrollToContent(): void {
+    document.getElementById('welcome-section')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   standalone: false,
@@ -8,6 +8,12 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'ChurchDemo';
+  showScrollTop = false;
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.showScrollTop = window.scrollY > 280;
+  }
 
   scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });

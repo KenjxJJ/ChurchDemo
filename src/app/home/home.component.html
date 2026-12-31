@@ -65,10 +65,20 @@
       </div>
     </ng-template>
   </ngb-carousel>
+
+  <button
+    type="button"
+    class="hero-scroll-cue"
+    (click)="scrollToContent()"
+    aria-label="Scroll to welcome section"
+    title="Explore below"
+  >
+    <i class="fa fa-chevron-down" aria-hidden="true"></i>
+  </button>
 </section>
 
 <!-- Floating Service Times Utility Bar -->
-<section class="page-shell service-bar-wrap" aria-label="Service times and location">
+<section id="welcome-section" class="page-shell service-bar-wrap" aria-label="Service times and location">
   <div class="service-bar">
     <div class="service-item">
       <span class="service-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></span>

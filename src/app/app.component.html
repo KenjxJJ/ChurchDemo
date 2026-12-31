@@ -60,8 +60,16 @@
 
   <div class="page-shell footer-bottom">
     <p>Church Demo &copy; 2026 · Developed by <span>KenjxJJ (GitHub)</span></p>
-    <button type="button" class="back-to-top" (click)="scrollToTop()" aria-label="Back to top">
-      Back to top <i class="fa fa-arrow-up" aria-hidden="true"></i>
-    </button>
   </div>
 </footer>
+
+<button
+  type="button"
+  class="floating-scroll-top"
+  [class.is-visible]="showScrollTop"
+  (click)="scrollToTop()"
+  aria-label="Scroll to top"
+  title="Scroll to top"
+>
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</button>
