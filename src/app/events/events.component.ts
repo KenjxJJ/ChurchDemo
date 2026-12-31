@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { EventService } from './events.service';
 
 @Component({
+   standalone: false,
    selector : 'events',
    templateUrl: './events.component.html',
    styleUrls: ['events.component.css']

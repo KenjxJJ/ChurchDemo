@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 declare var lightGallery: any;
 
 @Component({
+  standalone: false,
   selector: 'app-gallery',
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.css']

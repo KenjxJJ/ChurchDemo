@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
+   standalone: false,
    selector: 'our-work',
    templateUrl: './our-work.component.html',
    styles :[

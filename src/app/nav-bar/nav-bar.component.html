@@ -3,13 +3,13 @@
     ftco-navbar-light" id="ftco-navbar">
   <div class="container">
     <a class="navbar-brand" href="#">Church Demo</a>
-    <button class="navbar-toggler" type="button" (click)="isMenuCollapsed = !isMenuCollapsed" data-toggle="collapse" data-target="#ftco-nav"
+    <button class="navbar-toggler" type="button" (click)="isMenuCollapsed = !isMenuCollapsed" data-bs-toggle="collapse" data-bs-target="#ftco-nav"
      aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="oi oi-menu"></span> Menu
     </button>
 
     <div [ngbCollapse]="isMenuCollapsed" class="collapse navbar-collapse" id="ftco-nav">
-      <ul class="navbar-nav ml-auto">
+      <ul class="navbar-nav ms-auto">
         <li class="nav-item active">
           <a class="nav-link"
           [routerLink]="['/home']">Home</a></li>
