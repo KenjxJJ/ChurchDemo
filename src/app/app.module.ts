@@ -13,7 +13,7 @@ import { OurWorkComponent } from './ourWork/our-work.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from 'src/environments/environment';
-import { RouterModule, PreloadAllModules } from '@angular/router';
+import { RouterModule, provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { appRoutes } from 'src/routes';
 import { ReversePipe } from './events/events.pipe';
 
@@ -34,12 +34,15 @@ import { ReversePipe } from './events/events.pipe';
     FormsModule,
     NgbModule,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
-    RouterModule.forRoot(appRoutes, {
-        preloadingStrategy: PreloadAllModules,
-        scrollPositionRestoration: 'enabled'
-    })
+    RouterModule
   ],
-  providers: [],
+  providers: [
+    provideRouter(
+      appRoutes,
+      withViewTransitions(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })
+    )
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -13,7 +13,11 @@
       aria-controls="ftco-nav"
       aria-label="Toggle navigation"
     >
-      <i class="fa fa-bars" aria-hidden="true"></i>
+      <span class="hamburger-lines" [class.is-open]="!isMenuCollapsed" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
       <span>Menu</span>
     </button>
 
