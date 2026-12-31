@@ -1,16 +1,153 @@
-<div class="content container row">
-    <section class="col-sm-12 col-md-6 col-lg-5 ">
-        <h3> Get in touch with us </h3>
-        <p><span>Address</span> : Virtual Place </p>
-        <p><span> Tel</span> : +(102) 789 949974, +(102) 444 403174</p>
-        <p><span>Email</span> : churchdemo1@gmail.com
-        </p>
+<section class="page-shell contact-page">
+  <header class="contact-header">
+    <span class="eyebrow">We'd Love to Hear From You</span>
+    <h1>Get in touch with us</h1>
+    <p>Planning your first visit, joining a life group, or partnering with our global ministry? Reach out below.</p>
+  </header>
 
-        <p><em>Send us a message. Click <a href="mailto:churchdemo1@gmail.com">here.</a></em>
+  <div class="contact-grid">
+    <aside class="contact-info-card">
+      <div class="logo-wrap">
+        <img
+          src="assets/img/logo.png"
+          sizes="(min-width: 600px) 220px, 160px"
+          srcset="assets/img/logo_small.png 300w, assets/img/logo.png 600w"
+          alt="Church Demo logo"
+        >
+      </div>
+
+      <h2>Church Demo</h2>
+
+      <dl class="info-list">
+        <div>
+          <dt>Address</dt>
+          <dd>Virtual Place · Global Online Ministry</dd>
+        </div>
+        <div>
+          <dt>Telephone</dt>
+          <dd>
+            <a href="tel:+102789949974">+(102) 789 949974</a><br>
+            <a href="tel:+102444403174">+(102) 444 403174</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a href="mailto:churchdemo1@gmail.com">churchdemo1@gmail.com</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Service Times</dt>
+          <dd>Sundays 9:00 AM &amp; 11:00 AM<br>Thu &amp; Sat Online Worship</dd>
+        </div>
+      </dl>
+
+      <a class="btn-church-outline mail-direct" href="mailto:churchdemo1@gmail.com">
+        <i class="fa fa-envelope-o" aria-hidden="true"></i> Email Directly
+      </a>
+    </aside>
+
+    <div class="contact-form-card">
+      <div *ngIf="submitted" class="form-success" role="status" aria-live="polite">
+        <h2>Thank you, {{ model.name }}!</h2>
+        <p>
+          Your message regarding <strong>{{ model.topic }}</strong> has been received. Our pastoral team will reply to <strong>{{ model.email }}</strong> shortly.
         </p>
-    </section>
-    <!-- //[LOGO PLACEMENT] -->
-    <div class="logo col-sm-12 col-md-6 col-lg-6">
-        <img src="../../assets/img/logo.png" sizes="(min-width: 600px) 45vw,  20vw" srcset="../../assets/img/logo_small.png 300w,../../assets/img/logo.png 600w" alt="a church logo">
+        <button type="button" class="btn-church-outline" (click)="resetForm(contactForm)">
+          Send Another Message
+        </button>
+      </div>
+
+      <form
+        #contactForm="ngForm"
+        (ngSubmit)="onSubmit(contactForm)"
+        [hidden]="submitted"
+        aria-labelledby="contact-form-heading"
+        novalidate
+      >
+        <h2 id="contact-form-heading">Send a Message or Plan a Visit</h2>
+
+        <div class="field">
+          <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            [(ngModel)]="model.name"
+            #nameCtrl="ngModel"
+            autocomplete="name"
+            required
+            [attr.aria-invalid]="(nameCtrl.invalid && (nameCtrl.touched || submitAttempted)) ? 'true' : null"
+            aria-describedby="name-error"
+          >
+          <span
+            id="name-error"
+            class="field-error"
+            *ngIf="nameCtrl.invalid && (nameCtrl.touched || submitAttempted)"
+          >
+            Please enter your full name.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            [(ngModel)]="model.email"
+            #emailCtrl="ngModel"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            email
+            [attr.aria-invalid]="(emailCtrl.invalid && (emailCtrl.touched || submitAttempted)) ? 'true' : null"
+            aria-describedby="email-error"
+          >
+          <span
+            id="email-error"
+            class="field-error"
+            *ngIf="emailCtrl.invalid && (emailCtrl.touched || submitAttempted)"
+          >
+            Please enter a valid email address.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="contact-topic">How can we connect?</label>
+          <select id="contact-topic" name="topic" [(ngModel)]="model.topic">
+            <option *ngFor="let t of topics" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            [(ngModel)]="model.message"
+            #msgCtrl="ngModel"
+            required
+            minlength="5"
+            [attr.aria-invalid]="(msgCtrl.invalid && (msgCtrl.touched || submitAttempted)) ? 'true' : null"
+            aria-describedby="message-error"
+          ></textarea>
+          <span
+            id="message-error"
+            class="field-error"
+            *ngIf="msgCtrl.invalid && (msgCtrl.touched || submitAttempted)"
+          >
+            Please include a brief message (at least 5 characters).
+          </span>
+        </div>
+
+        <button type="submit" class="btn-church-primary submit-btn">
+          Send Message
+        </button>
+      </form>
     </div>
-</div>
+  </div>
+</section>

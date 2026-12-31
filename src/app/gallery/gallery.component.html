@@ -1,10 +1,55 @@
-<div id="lightgallery" class="row container">
-    <section class="col-sm-12 col-md-12 col-lg-12">
-        <h1>Our Gallery</h1>
-        <main>
-            Here a few moments of our work in various places that make us happy doing God's will. Check out here any of our past events across the whole ministry.
-            <br>Click the button below.
-        </main>
-    </section>
-    <button class="btn btn-default" id="dynamic" (click)='onClick()'>Launch Gallery</button>
-</div>
+<section id="lightgallery" class="page-shell gallery-page">
+  <header class="gallery-header">
+    <div>
+      <span class="eyebrow">Visual Stories</span>
+      <h1>Our Gallery</h1>
+      <p>
+        Moments of our work in various places that make us happy doing God's will. Explore past events across the whole ministry.
+      </p>
+    </div>
+    <button class="btn-church-primary" type="button" id="dynamic" (click)="onClick()">
+      <i class="fa fa-expand" aria-hidden="true"></i> Launch Fullscreen Gallery
+    </button>
+  </header>
+
+  <div class="bento-grid">
+    <button
+      *ngFor="let item of items; let i = index"
+      type="button"
+      class="bento-card"
+      [class.is-featured]="item.featured"
+      (click)="openPhoto(i)"
+      [attr.aria-label]="'View ' + item.title"
+    >
+      <img [src]="item.src" [alt]="item.title" loading="lazy">
+      <div class="bento-overlay">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Native Lightbox Dialog -->
+<dialog #photoDialog closedby="any" aria-labelledby="gallery-dialog-title">
+  <div class="lightbox-wrap" *ngIf="items[activeIndex] as current">
+    <div class="lightbox-head">
+      <h1 id="gallery-dialog-title">{{ current.title }}</h1>
+      <button type="button" class="dialog-close" (click)="closePhoto()" aria-label="Close photo viewer" autofocus>
+        &times;
+      </button>
+    </div>
+
+    <div class="lightbox-media">
+      <img [src]="current.src" [alt]="current.title">
+    </div>
+
+    <p class="lightbox-desc">{{ current.description }}</p>
+
+    <div class="lightbox-controls">
+      <button type="button" class="btn-church-outline" (click)="prevPhoto()">&larr; Previous</button>
+      <span class="lightbox-counter">{{ activeIndex + 1 }} / {{ items.length }}</span>
+      <button type="button" class="btn-church-outline" (click)="nextPhoto()">Next &rarr;</button>
+    </div>
+  </div>
+</dialog>

@@ -1,16 +1,36 @@
-<section>
-    <header>
-        <h1> {{ title }}</h1>
-    </header>
-    <main>
-        <p> 2 Bible colleges were setup on site in Madagascar in 2008 to <span>equip pastors and evangelists with Biblical principles</span>, and teachings that they ought to follow, and live by to be good examples to their members, and communities. Currently
-            the programme runs in the months of April through September, and
-            <span>we have so far 300 graduates.</span> </p>
-                <p>
-                    Online Worship music live sessions every Thursdays and Saturdays have renewed hope in believers across the global,
-                    <span>touching lives and bringing testimonies in the lives of the hearers</span>. One believer was healed of the incurable disease throught the ministered songs. </p>
-        <p>Community <span>#GiveAHand</span>, last year 2019 in the months of August and October in the countries of Southern Sudan,South Africa, Kenya, Uganda , even in the China. As a ministry, we <span>gave poor communities
-            relief</span> with food, clothes and medications on common and some rare diseases. About 32 families benefited with this programme, and this was done in partnership with local hospitals, local councils and their governments.
-        </p>
-    </main>
+<section class="page-shell work-page">
+  <header class="work-header">
+    <span class="eyebrow">Global Impact</span>
+    <h1>{{ title }}</h1>
+    <p>Equipping leaders, ministering through worship, and bringing practical relief to communities in need.</p>
+  </header>
+
+  <div class="work-grid">
+    <article class="work-card">
+      <div class="work-badge">300+ Graduates</div>
+      <h2>Bible Colleges · Madagascar</h2>
+      <p>
+        2 Bible colleges were set up on site in Madagascar in 2008 to <strong>equip pastors and evangelists with Biblical principles</strong> and teachings that they ought to follow and live by to be good examples to their members and communities. Currently the programme runs in the months of April through September, and <strong>we have so far 300 graduates</strong>.
+      </p>
+      <a routerLink="/contact_us" [queryParams]="{ topic: 'Partners' }" class="work-link">Partner with Missions &rarr;</a>
+    </article>
+
+    <article class="work-card">
+      <div class="work-badge">Thursdays &amp; Saturdays</div>
+      <h2>Online Worship Live</h2>
+      <p>
+        Online Worship music live sessions every Thursday and Saturday have renewed hope in believers across the globe, <strong>touching lives and bringing testimonies in the lives of the hearers</strong>. One believer was healed of an incurable disease through the ministered songs.
+      </p>
+      <a routerLink="/events" class="work-link">See Worship Schedule &rarr;</a>
+    </article>
+
+    <article class="work-card">
+      <div class="work-badge">32+ Families Relieved</div>
+      <h2>Community #GiveAHand</h2>
+      <p>
+        Community <strong>#GiveAHand</strong>, in the months of August and October in Southern Sudan, South Africa, Kenya, Uganda, and even in China. As a ministry, we <strong>gave poor communities relief</strong> with food, clothes, and medications on common and some rare diseases, in partnership with local hospitals, local councils, and governments.
+      </p>
+      <a routerLink="/gallery" class="work-link">View Outreach Photos &rarr;</a>
+    </article>
+  </div>
 </section>

@@ -1,11 +1,97 @@
-.collapse{
-    -webkit-transition: all 1s;
-    transition: all 1s;
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1030;
+  background: rgba(250, 248, 245, 0.88);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--border-subtle);
 }
 
-li:active {
-    color: #fff;
-    font-size: larger;
-    border-radius: 7px;
-    transition: all 0.9s;
+.navbar {
+  padding-block: 0.75rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: var(--accent-olive);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.navbar-toggler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+}
+
+.navbar-nav {
+  gap: 0.25rem;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  font-size: 0.925rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+  background-color: rgba(31, 36, 33, 0.05);
+}
+
+.nav-link.active {
+  color: var(--accent-terracotta-dark);
+  font-weight: 700;
+  background-color: rgba(181, 101, 59, 0.1);
+}
+
+.nav-cta-wrap {
+  margin-inline-start: 0.5rem;
+}
+
+.nav-cta {
+  padding: 0.5rem 1.2rem;
+  min-block-size: 38px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .nav-cta-wrap {
+    margin-inline-start: 0;
+    margin-block-start: 0.5rem;
+  }
+
+  .nav-cta {
+    inline-size: 100%;
+  }
 }

@@ -13,18 +13,20 @@ export class EventService {
 const EVENTS: any[] = [
   {
     Title: 'Annual General Conference',
+    Category: 'Conference',
     Date: '6th Apr - 13th Apr',
     Location: 'Online Church Platform',
     Details: {
           Theme : 'Phil 2:10',
           Time : '9:00am - 7:30pm',
           Duration : '1 week',
-          Host : 'Ap. Havardy J - Healing Springs,UK'
+          Host : 'Ap. Havardy J - Healing Springs, UK'
           }
 
   },
   {
     Title: 'Community Treatment',
+    Category: 'Outreach',
     Date: '5th Sept - 23rd Oct',
     Location: 'Selected Regions in the World',
     Details: {
@@ -36,6 +38,7 @@ const EVENTS: any[] = [
   },
    {
     Title: 'Baptism',
+    Category: 'Baptism',
     Date: '7th Nov',
     Location: 'Lake Shores of Victoria',
     Details: {
@@ -47,10 +50,11 @@ const EVENTS: any[] = [
   },
   {
     Title: 'Annual Conference',
-    Date: '7th Dec - 13th Dec ',
-    Location: 'Online,  Kansas, US',
+    Category: 'Conference',
+    Date: '7th Dec - 13th Dec',
+    Location: 'Online, Kansas, US',
     Details: {
-        Theme : '',
+        Theme : 'Walking in Grace',
         Time : '09:00am - 6:00pm',
         Duration : '1 week',
         Host : 'Ps. Jones'
@@ -58,6 +62,7 @@ const EVENTS: any[] = [
   },
   {
     Title: 'Annual Worship Experience',
+    Category: 'Worship',
     Date: '6th Apr - 13th Apr',
     Location: 'Online Social Platforms',
     Details: {

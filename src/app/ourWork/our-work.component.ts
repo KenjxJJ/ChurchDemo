@@ -4,15 +4,7 @@ import { Component } from "@angular/core";
    standalone: false,
    selector: 'our-work',
    templateUrl: './our-work.component.html',
-   styles :[
-          ` main  {
-              padding: 1.4rem;
-          }
-          span {
-             font-weight: 600;
-             font-style: italic;
-          }`
-   ]
+   styleUrls: ['./our-work.component.css']
 })
 
 export class OurWorkComponent {

@@ -1,6 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 
 declare var lightGallery: any;
+
+export interface GalleryItem {
+  src: string;
+  title: string;
+  description: string;
+  featured?: boolean;
+}
 
 @Component({
   standalone: false,
@@ -8,39 +15,70 @@ declare var lightGallery: any;
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.css']
 })
+export class GalleryComponent {
+  @ViewChild('photoDialog') photoDialogRef!: ElementRef<HTMLDialogElement>;
 
-export class GalleryComponent implements OnInit {
+  items: GalleryItem[] = [
+    {
+      src: 'assets/img/gallery/img_15.jpg',
+      title: 'Bible Studies',
+      description: 'The engaging online sessions every Monday and Wednesday.',
+      featured: true
+    },
+    {
+      src: 'assets/img/gallery/img_16.jpg',
+      title: 'Help the Needy',
+      description: 'Contribute good to save and uplift the lives of the needy in Southern Sudan.'
+    },
+    {
+      src: 'assets/img/gallery/img_17.jpg',
+      title: 'The Heavenly Sound',
+      description: 'The first live gospel concert in Chicago, United States (2010).'
+    },
+    {
+      src: 'assets/img/gallery/img_18.jpg',
+      title: 'The Outreach',
+      description: '2019 was a great joyous year in Maasai-land, Kenya.'
+    },
+    {
+      src: 'assets/img/gallery/img_20.jpg',
+      title: 'Talent for Good',
+      description: "That's sister Roselyne ministering during online worship music."
+    }
+  ];
 
-  ngOnInit(): void { }
+  activeIndex = 0;
 
-  onClick() {
-    lightGallery(document.getElementById('dynamic'), {
-      dynamic: true,
-      dynamicEl: [{
-        src: '../../assets/img/gallery/img_15.jpg',
-        thumb: '../../assets/img/gallery/img_15.jpg',
-        subHtml: `<h2>Bible Studies</h2>
-              <p>The engaging online sessions every Mondays and Wednesdays.</p>`,
-      },
-      {
-        src: '../../assets/img/gallery/img_16.jpg',
-        thumb: '../../assets/img/gallery/img_16.jpg',
-        subHtml: '<h2>Help the needy</h2><p> Contribute good to save and uplift the lives of the needy in Southern Sudan. </p>'
-      }, {
-        src: '../../assets/img/gallery/img_17.jpg',
-        thumb: '../../assets/img/gallery/img_17.jpg',
-        subHtml: '<h2>The Heavenly Sound</h2><p>The first live gospel concert in Chicago, United States 2010.</p>'
-      }, {
-        src: '../../assets/img/gallery/img_18.jpg',
-        thumb: '../../assets/img/gallery/img_18.jpg',
-        subHtml: `<h2>The Outreach</h2>
-           <p> 2019 was a great joyous year in Masai-land, Kenya.</p>`
-      },
-      {
-        src: '../../assets/img/gallery/img_20.jpg',
-        thumb: '../../assets/img/gallery/img_20.jpg',
-        subHtml: `<h2>Talent for good</h2><p>That's sister Roselyne ministering during online worship music.</p>`
-      }]
-  });
+  openPhoto(index: number): void {
+    this.activeIndex = index;
+    this.photoDialogRef?.nativeElement.showModal();
+  }
+
+  closePhoto(): void {
+    this.photoDialogRef?.nativeElement.close();
+  }
+
+  prevPhoto(): void {
+    this.activeIndex = (this.activeIndex - 1 + this.items.length) % this.items.length;
+  }
+
+  nextPhoto(): void {
+    this.activeIndex = (this.activeIndex + 1) % this.items.length;
+  }
+
+  onClick(): void {
+    const el = document.getElementById('dynamic');
+    if (typeof lightGallery === 'function' && el) {
+      lightGallery(el, {
+        dynamic: true,
+        dynamicEl: this.items.map(item => ({
+          src: item.src,
+          thumb: item.src,
+          subHtml: `<h2>${item.title}</h2><p>${item.description}</p>`
+        }))
+      });
+    } else {
+      this.openPhoto(0);
+    }
   }
 }

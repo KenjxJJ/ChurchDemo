@@ -1,2 +1,67 @@
 <nav-bar></nav-bar>
-<router-outlet></router-outlet>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <div class="page-shell footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" routerLink="/home">Church Demo</a>
+      <p class="footer-tagline">
+        A welcoming virtual &amp; global community sharing the gospel of Christ Jesus across Africa, Europe, Asia, and the Americas.
+      </p>
+      <div class="footer-socials" aria-label="Connect with us">
+        <a routerLink="/events" aria-label="Watch Live Services on Events" title="Watch &amp; Upcoming Events">
+          <i class="fa fa-youtube-play" aria-hidden="true"></i>
+        </a>
+        <a routerLink="/gallery" aria-label="Ministry Photo Gallery" title="Ministry Gallery">
+          <i class="fa fa-camera" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:churchdemo1@gmail.com" aria-label="Email Church Demo" title="Email Us">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h2>Explore</h2>
+      <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/our_work">Our Work</a></li>
+        <li><a routerLink="/events">Events</a></li>
+        <li><a routerLink="/gallery">Gallery</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Get Involved</h2>
+      <ul>
+        <li><a routerLink="/contact_us" [queryParams]="{ topic: 'Partners' }">Partners</a></li>
+        <li><a routerLink="/contact_us" [queryParams]="{ topic: 'Groups' }">Life Groups</a></li>
+        <li><a routerLink="/contact_us" [queryParams]="{ topic: 'Membership' }">Become a Member</a></li>
+        <li><a routerLink="/contact_us" [queryParams]="{ topic: 'Wellwisher' }">Wellwisher</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Service &amp; Contact</h2>
+      <p class="footer-meta">Sundays · 9:00 AM &amp; 11:00 AM</p>
+      <p class="footer-meta">Virtual Place · Online Worldwide</p>
+      <p class="footer-meta">
+        <a href="tel:+102789949974">+(102) 789 949974</a>
+      </p>
+      <p class="footer-meta">
+        <a href="mailto:churchdemo1@gmail.com">churchdemo1@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="page-shell footer-bottom">
+    <p>Church Demo &copy; 2026 · Developed by <span>KenjxJJ (GitHub)</span></p>
+    <button type="button" class="back-to-top" (click)="scrollToTop()" aria-label="Back to top">
+      Back to top <i class="fa fa-arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+</footer>

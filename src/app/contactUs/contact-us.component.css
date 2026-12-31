@@ -1,48 +1,166 @@
-.container {
-    padding: 4.3rem 2.5rem;
-    background-color: rgb(255, 253, 253);
+.contact-page {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-section {
-    padding: 0.5rem;
+.contact-header {
+  max-inline-size: 660px;
+  margin-block-end: 2.5rem;
 }
 
-section h3 {
-    font-weight: 700;
-    font-size: 3rem;
-    padding-bottom: 0.5rem;
+.contact-header h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  margin-block: 0 0.5rem;
 }
 
-section p {
-    font-size: 1.1rem;
+.contact-header p {
+  color: var(--ink-secondary);
+  font-size: 1.075rem;
+  margin: 0;
 }
 
-section p>span {
-    font-weight: 700;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
 }
 
-p em {
-    font-weight: 700;
+.contact-info-card {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
 }
 
-a {
-    color: rgb(7, 51, 248);
+.logo-wrap {
+  margin-block-end: 1.25rem;
 }
 
-div.logo img {
-    display: block;
-    margin: 2rem auto;
-    width: 40%;
+.logo-wrap img {
+  max-inline-size: 180px;
+  block-size: auto;
+  border-radius: var(--radius-sm);
+  display: block;
 }
 
-@media (max-width:600px) {
-    section * {
-        text-align: left;
-    }
+.contact-info-card h2 {
+  font-size: 1.75rem;
+  margin-block: 0 1.25rem;
 }
 
-@media (min-width :601px) {
-    img {
-        margin: 2rem auto;
-    }
+.info-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.info-list dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-terracotta-dark);
+  margin-block-end: 0.2rem;
+}
+
+.info-list dd {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+}
+
+.info-list a {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.info-list a:hover {
+  text-decoration: underline;
+  color: var(--accent-terracotta-dark);
+}
+
+.mail-direct {
+  inline-size: 100%;
+}
+
+.contact-form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-form-card h2 {
+  font-size: 1.85rem;
+  margin-block: 0 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block-end: 1.25rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.field label span {
+  color: var(--accent-terracotta-dark);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #8a918c;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-sizing: border-box;
+}
+
+.field textarea {
+  min-block-size: 120px;
+  resize: vertical;
+}
+
+.field input:user-invalid,
+.field textarea:user-invalid,
+.field [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-error {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b42318;
+}
+
+.submit-btn {
+  inline-size: 100%;
+}
+
+.form-success {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: #edf5f0;
+  border: 1px solid rgba(45, 74, 62, 0.25);
+}
+
+.form-success h2 {
+  color: var(--accent-olive);
+  margin-block: 0 0.5rem;
+}
+
+.form-success p {
+  color: var(--ink-secondary);
+  margin-block: 0 1.25rem;
 }

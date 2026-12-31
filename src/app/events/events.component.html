@@ -1,15 +1,120 @@
-<div *ngIf="evts.length !== 0" class="container row content" >
-  <section *ngFor="let event of evts | reverse"
-   class="col-sm-12 col-md-6 col-lg-6">
-  <header>
-    <h1>{{ event?.Title | uppercase }}</h1>
+<section class="page-shell events-page">
+  <header class="events-header">
+    <span class="eyebrow">Calendar &amp; Gatherings</span>
+    <h1>Upcoming Events</h1>
+    <p>Join our conferences, live worship experiences, baptisms, and community outreach programmes.</p>
   </header>
-  <main>
-      <p class="date">{{ event?.Date }} </p>
-      <span class="start">
-      <p class="time">{{ event?.Details?.Time }}</p>
-      <p>{{ event?.Location }}</p>
-      </span>
-    </main>
- </section>
-</div>
+
+  <search class="events-toolbar" aria-label="Filter events">
+    <div class="filter-pills" role="group" aria-label="Event categories">
+      <button
+        *ngFor="let cat of categories"
+        type="button"
+        class="filter-pill"
+        [class.is-active]="selectedCategory === cat"
+        (click)="selectedCategory = cat"
+      >
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <label for="event-search" class="visually-hidden">Search events</label>
+      <input
+        id="event-search"
+        type="search"
+        [(ngModel)]="searchQuery"
+        placeholder="Search by title, location, or host..."
+        autocorrect="off"
+        spellcheck="false"
+      >
+    </div>
+  </search>
+
+  <div *ngIf="filteredEvents.length > 0; else emptyState" class="events-grid">
+    <article *ngFor="let event of filteredEvents | reverse" class="event-card">
+      <div class="event-card-top">
+        <span class="event-category">{{ event.Category }}</span>
+        <span class="event-date">{{ event.Date }}</span>
+      </div>
+
+      <h2>{{ event.Title }}</h2>
+
+      <dl class="event-meta">
+        <div>
+          <dt><i class="fa fa-clock-o" aria-hidden="true"></i> Time</dt>
+          <dd>{{ event.Details?.Time }}</dd>
+        </div>
+        <div>
+          <dt><i class="fa fa-map-marker" aria-hidden="true"></i> Location</dt>
+          <dd>{{ event.Location }}</dd>
+        </div>
+        <div>
+          <dt><i class="fa fa-user-o" aria-hidden="true"></i> Host</dt>
+          <dd>{{ event.Details?.Host }}</dd>
+        </div>
+      </dl>
+
+      <div class="event-card-actions">
+        <button type="button" class="btn-church-outline" (click)="openDetails(event)">
+          View Details
+        </button>
+        <button
+          type="button"
+          class="btn-church-primary"
+          (click)="toggleRsvp(event)"
+          [attr.aria-pressed]="isRsvped(event)"
+        >
+          {{ isRsvped(event) ? 'Spot Reserved ✓' : 'RSVP' }}
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-events">
+      <p>No events match your current filter.</p>
+      <button type="button" class="btn-church-outline" (click)="selectedCategory = 'All'; searchQuery = ''">
+        Reset Filters
+      </button>
+    </div>
+  </ng-template>
+</section>
+
+<!-- Native Modal Dialog for Event Details -->
+<dialog #eventDialog closedby="any" aria-labelledby="event-dialog-title">
+  <div class="dialog-inner" *ngIf="activeEvent">
+    <div class="dialog-head">
+      <div>
+        <span class="event-category">{{ activeEvent.Category }}</span>
+        <h1 id="event-dialog-title">{{ activeEvent.Title }}</h1>
+      </div>
+      <button type="button" class="dialog-close" (click)="closeDetails()" aria-label="Close dialog" autofocus>
+        &times;
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <p class="dialog-date"><strong>Dates:</strong> {{ activeEvent.Date }}</p>
+      <p *ngIf="activeEvent.Details?.Theme"><strong>Theme:</strong> {{ activeEvent.Details.Theme }}</p>
+      <p><strong>Time:</strong> {{ activeEvent.Details?.Time }}</p>
+      <p><strong>Duration:</strong> {{ activeEvent.Details?.Duration }}</p>
+      <p><strong>Location:</strong> {{ activeEvent.Location }}</p>
+      <p><strong>Host:</strong> {{ activeEvent.Details?.Host }}</p>
+    </div>
+
+    <div class="dialog-foot">
+      <button
+        type="button"
+        class="btn-church-primary"
+        (click)="toggleRsvp(activeEvent)"
+        [attr.aria-pressed]="isRsvped(activeEvent)"
+      >
+        {{ isRsvped(activeEvent) ? 'Spot Reserved ✓' : 'Reserve My Spot' }}
+      </button>
+      <a routerLink="/contact_us" [queryParams]="{ topic: activeEvent.Title }" class="btn-church-outline" (click)="closeDetails()">
+        Ask a Question
+      </a>
+    </div>
+  </div>
+</dialog>

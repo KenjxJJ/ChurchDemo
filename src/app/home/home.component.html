@@ -1,109 +1,185 @@
-<div class="container row" id="top">
-    <!-- Display Images -->
-    <div class="img col-sm-12 col-md-12 col-lg-12">
-        <ngb-carousel *ngIf="images">
-            <ng-template ngbSlide>
-                <div class="picsum-img-wrapper stellar-bg" data-stellar-background-ratio="0.2">
-                    <img [src]="images[0]" alt="first slide" class="img-fluid">
-                </div>
-                <div class="carousel-caption">
-                    <h3>Lovely music</h3>
-                    <p>The Heavenly sound just at your reach.</p>
-                </div>
-            </ng-template>
-            <ng-template ngbSlide>
-                <div class="picsum-img-wrapper stellar-bg" data-stellar-background-ratio="0.2">
-                    <img [src]="images[1]" alt="second slide" class="img-fluid">
-                </div>
-                <div class="carousel-caption">
-                    <h3>Come and meet us!</h3>
-                    <p>A welcoming community to all races of people.</p>
-                </div>
-            </ng-template>
-            <ng-template ngbSlide>
-                <div class="picsum-img-wrapper stellar-bg" data-stellar-background-ratio="0.2">
-                    <img [src]="images[2]" alt=" third slide" class="img-fluid">
-                </div>
-                <div class="carousel-caption">
-                    <h3>Worship Moment</h3>
-                    <p>The Lord God meets each of us in these moments.</p>
-                </div>
-            </ng-template>
-            <ng-template ngbSlide>
-                <div class="picsum-img-wrapper stellar-bg" data-stellar-background-ratio="0.2">
-                    <img [src]="images[3]" alt="fourth slide" class="img-fluid">
-                </div>
-                <div class="carousel-caption">
-                    <h3> The Word</h3>
-                    <p>Meet the great teachers who will encourage to take that spiritual food everyday, even at your home.</p>
-                </div>
-            </ng-template>
-        </ngb-carousel>
-    </div>
+<!-- Hero Section -->
+<section class="hero-section">
+  <ngb-carousel *ngIf="images" [interval]="6000" [pauseOnHover]="true">
+    <ng-template ngbSlide>
+      <div class="hero-slide">
+        <img [src]="images[0]" alt="Worship music gathering" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="carousel-caption hero-caption">
+        <span class="hero-kicker">Welcome Home</span>
+        <h1>Lovely Music</h1>
+        <p>The Heavenly sound just at your reach.</p>
+        <div class="hero-actions">
+          <a routerLink="/contact_us" [queryParams]="{ topic: 'Plan a Visit' }" class="btn-church-primary">Plan Your Visit</a>
+          <a routerLink="/events" class="btn-hero-ghost">Upcoming Events</a>
+        </div>
+      </div>
+    </ng-template>
 
-    <!-- Content Section -->
-    <div class="content container row">
-        <section class="introduction">
-            <header class="header">
-                <h1>Welcome to our page</h1>
-            </header>
-            <p> Ps. Jones is glad to share his passion for Christ with you, dear visitor. He is the lead pastor who teaches every thing a Christian ought to know, and walk in the daily life. This is a virtual church, a right place to every believer in Christ
-                Jesus.
-            </p>
-        </section>
-        <main class="main col-sm-12 col-md-6 col-lg-7">
-            <section class="ministry_overview">
-                <header>
-                    <h1>The Ministry</h1>
-                </header>
-                <p> Ps. Jones was called upon by God to preach the gospel of Chirst Jesus to all nations in the world. He is serving along with many ministers on site and others virtually from Africa,Europe,and Asia. He has partnered with many churches, in
-                    order for this vision to come to pass.
-                </p>
-                <p>From online videos and conferences, to live music and community give a hand, every person is Christ's Ambassador. Our work is met to change the lives of people, with focus onto Christ Jesus-Himself.
-                </p>
-            </section>
-        </main>
-        <aside class="new_upcoming col-sm-12 col-md-6 col-lg-5">
-            <p>Recent Event.</p>
-            <div class="iframe_container col-sm-12">
-                <iframe width="697" height="392" src="https://www.youtube.com/embed/SC5ROke_WMc?autoplay=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </aside>
+    <ng-template ngbSlide>
+      <div class="hero-slide">
+        <img [src]="images[1]" alt="Church community fellowship" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="carousel-caption hero-caption">
+        <span class="hero-kicker">Global Fellowship</span>
+        <h1>Come &amp; Meet Us</h1>
+        <p>A welcoming community to all races of people.</p>
+        <div class="hero-actions">
+          <a routerLink="/about" class="btn-church-primary">Our Story</a>
+          <a routerLink="/contact_us" class="btn-hero-ghost">Connect With Us</a>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template ngbSlide>
+      <div class="hero-slide">
+        <img [src]="images[2]" alt="Moment of worship" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="carousel-caption hero-caption">
+        <span class="hero-kicker">Thursdays &amp; Saturdays</span>
+        <h1>Worship Moment</h1>
+        <p>The Lord God meets each of us in these moments.</p>
+        <div class="hero-actions">
+          <a routerLink="/events" class="btn-church-primary">View Schedule</a>
+          <a routerLink="/gallery" class="btn-hero-ghost">Explore Gallery</a>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template ngbSlide>
+      <div class="hero-slide">
+        <img [src]="images[3]" alt="Teaching the Word" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="carousel-caption hero-caption">
+        <span class="hero-kicker">Daily Spiritual Food</span>
+        <h1>The Word</h1>
+        <p>Meet the great teachers who encourage you to take spiritual food every day, even at home.</p>
+        <div class="hero-actions">
+          <a routerLink="/our_work" class="btn-church-primary">Our Ministry Work</a>
+          <a routerLink="/events" class="btn-hero-ghost">Conferences</a>
+        </div>
+      </div>
+    </ng-template>
+  </ngb-carousel>
+</section>
+
+<!-- Floating Service Times Utility Bar -->
+<section class="page-shell service-bar-wrap" aria-label="Service times and location">
+  <div class="service-bar">
+    <div class="service-item">
+      <span class="service-icon" aria-hidden="true"><i class="fa fa-clock-o"></i></span>
+      <div>
+        <strong>Sunday Services</strong>
+        <span>9:00 AM &amp; 11:00 AM</span>
+      </div>
     </div>
-    <!-- Footer section  -->
-    <div class="container row">
-        <footer class="col-sm-12 col-md-12 col-lg-12">
-            <section class="involve_one">
-                <p>Get involved!</p>
-                <ul>
-                    <li>Partners</li>
-                    <li>Groups</li>
-                    <li>Become a member</li>
-                    <li class="last">Wellwisher </li>
-                </ul>
-                <a class="mail_request" href="mailto:churchdemo1@gmail.com">Send a request.</a>
-            </section>
-            <section class="copyright">
-                <p>Church Demo &copy;2020
-                    <br> Developed by <span class="developer"> KenjxJJ(GitHub)</span>
-                </p>
-            </section>
-            <!-- Navigation up arrow -->
-            <div class="up-button">
-                <a class="btn" href="#top">
-                    <i class="fa fa-arrow-circle-up fa-2x"></i>
-                </a>
-            </div>
-        </footer>
+    <div class="service-item">
+      <span class="service-icon" aria-hidden="true"><i class="fa fa-music"></i></span>
+      <div>
+        <strong>Online Worship</strong>
+        <span>Thursdays &amp; Saturdays Live</span>
+      </div>
     </div>
-    <!-- Social Links here-->
-    <div class="Social links">
-        <a href="#">
-            <i class="fa fa-facebook-square" style="font-size:36px"></i>
-        </a>
-        <a href="#">
-            <i class="fa fa-youtube fa-2x"></i>
-        </a>
-        <a href="#">
-            <i class="fa fa-instagram fa-2x"></i></a>
+    <div class="service-item">
+      <span class="service-icon" aria-hidden="true"><i class="fa fa-globe"></i></span>
+      <div>
+        <strong>Virtual Place</strong>
+        <span>Africa · Europe · Asia · Americas</span>
+      </div>
     </div>
+    <div class="service-action">
+      <a routerLink="/contact_us" [queryParams]="{ topic: 'Plan a Visit' }" class="btn-church-primary">I'm New Here</a>
+    </div>
+  </div>
+</section>
+
+<!-- Welcome & Ministry Split Section -->
+<section class="page-shell home-editorial">
+  <div class="intro-banner">
+    <span class="eyebrow">A Place for Every Believer</span>
+    <h2>Welcome to our page</h2>
+    <p>
+      Ps. Jones is glad to share his passion for Christ with you, dear visitor. He is the lead pastor who teaches everything a Christian ought to know and walk in daily life. This is a virtual church—the right place for every believer in Christ Jesus.
+    </p>
+  </div>
+
+  <div class="ministry-grid">
+    <article class="ministry-card">
+      <span class="eyebrow">Global Calling</span>
+      <h2>The Ministry</h2>
+      <p>
+        Ps. Jones was called upon by God to preach the gospel of Christ Jesus to all nations in the world. He is serving along with many ministers on site and others virtually from Africa, Europe, and Asia. He has partnered with many churches in order for this vision to come to pass.
+      </p>
+      <p>
+        From online videos and conferences to live music and community #GiveAHand outreach, every person is Christ's Ambassador. Our work is meant to change the lives of people, with focus onto Christ Jesus Himself.
+      </p>
+      <div class="ministry-links">
+        <a routerLink="/about" class="btn-church-outline">Read Our Foundation</a>
+        <a routerLink="/our_work" class="btn-church-outline">See Our Impact</a>
+      </div>
+    </article>
+
+    <aside class="recent-event-card">
+      <div class="recent-event-head">
+        <span class="eyebrow">Watch &amp; Listen</span>
+        <h3>Recent Event</h3>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/SC5ROke_WMc"
+          title="Recent Church Demo Event Video"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="recent-event-foot">
+        <span>Join our next live gathering or conference</span>
+        <a routerLink="/events">All Events &rarr;</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Get Involved Section -->
+<section class="page-shell involve-section">
+  <div class="section-header">
+    <span class="eyebrow">Walk With Us</span>
+    <h2>Get Involved</h2>
+    <p>Find your place in our global church family and partner with what God is doing.</p>
+  </div>
+
+  <div class="involve-grid">
+    <a class="involve-card" routerLink="/contact_us" [queryParams]="{ topic: 'Partners' }">
+      <span class="involve-num">01</span>
+      <h3>Partners</h3>
+      <p>Stand with our global missions, Bible colleges, and community relief efforts.</p>
+      <span class="involve-cta">Connect &rarr;</span>
+    </a>
+
+    <a class="involve-card" routerLink="/contact_us" [queryParams]="{ topic: 'Groups' }">
+      <span class="involve-num">02</span>
+      <h3>Life Groups</h3>
+      <p>Join engaging online Bible studies every Monday and Wednesday.</p>
+      <span class="involve-cta">Join a Group &rarr;</span>
+    </a>
+
+    <a class="involve-card" routerLink="/contact_us" [queryParams]="{ topic: 'Membership' }">
+      <span class="involve-num">03</span>
+      <h3>Become a Member</h3>
+      <p>Make Church Demo your spiritual home and grow alongside fellow believers.</p>
+      <span class="involve-cta">Get Started &rarr;</span>
+    </a>
+
+    <a class="involve-card" routerLink="/contact_us" [queryParams]="{ topic: 'Wellwisher' }">
+      <span class="involve-num">04</span>
+      <h3>Wellwisher</h3>
+      <p>Support #GiveAHand relief programs reaching families in need worldwide.</p>
+      <span class="involve-cta">Reach Out &rarr;</span>
+    </a>
+  </div>
+</section>

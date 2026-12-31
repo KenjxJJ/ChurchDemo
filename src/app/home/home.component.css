@@ -1,147 +1,326 @@
-div.img {
-    padding-left: 0px;
-    padding-right: 0px;
+.hero-section {
+  position: relative;
 }
 
-.carousel-caption p {
-    color: rgb(245, 247, 247);
-    font-size: 98%;
+.hero-slide {
+  position: relative;
+  block-size: clamp(420px, 74dvh, 660px);
+  inline-size: 100%;
+  overflow: hidden;
 }
 
-img {
-    width: 100%;
+.hero-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.introduction {
-    padding: 1.2rem;
-    text-align: center;
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 26, 22, 0.84) 0%,
+    rgba(20, 26, 22, 0.44) 55%,
+    rgba(20, 26, 22, 0.25) 100%
+  );
 }
 
-.ministry_overview h1 {
-    font-weight: 800;
-    font-size: 1.6rem;
+.hero-caption {
+  inset-block-end: clamp(3.5rem, 9vh, 6rem);
+  inset-inline: clamp(1rem, 6vw, 4rem);
+  text-align: start;
+  max-inline-size: 680px;
 }
 
-aside {
-    margin-bottom: 15px;
+.hero-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f3c8a7;
+  margin-block-end: 0.5rem;
 }
 
-footer {
-    background-color: rgba(83, 83, 83, 0.959);
-    text-align: center;
-    color: rgba(255, 253, 253, 0.911);
+.hero-caption h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  color: #ffffff;
+  margin-block: 0 0.75rem;
 }
 
-.iframe_container {
-    width: 100%;
-    padding: 0px;
-    overflow: hidden;
+.hero-caption p {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin-block-end: 1.5rem;
+  max-inline-size: 52ch;
 }
 
-iframe {
-    width: 100%;
-    height: 50vh;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-ul {
-    padding: 0px;
+.btn-hero-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-li {
-    list-style-type: none;
+.btn-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
-a.mail_request {
-    display: block;
-    font-size: 1.2rem;
-    font-weight: 500;
-    text-decoration: none;
-    color: greenyellow;
+/* Service Bar */
+.service-bar-wrap {
+  position: relative;
+  z-index: 10;
+  margin-block-start: -2.5rem;
 }
 
-.involve_one>p {
-    font-size: 2.6rem;
-    line-height: 1em;
-    font-weight: 900;
-    margin: 2rem;
+.service-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.75rem;
+  box-shadow: var(--shadow-soft);
 }
 
-.copyright p {
-    margin-top: 2rem;
-    border-top: 1px solid rgb(83, 83, 83);
-    font-size: 0.75em;
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.developer {
-    color: greenyellow;
-    letter-spacing: 2px;
-    display: inline;
+.service-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: var(--bg-linen);
+  color: var(--accent-terracotta);
+  font-size: 1.15rem;
 }
 
-.up-button {
-    position: absolute;
-    bottom: 0.3rem;
-    width: 100%;
-    text-align: left;
+.service-item strong {
+  display: block;
+  font-size: 0.925rem;
+  color: var(--ink-primary);
 }
 
-.up-button i {
-    color: lawngreen;
+.service-item span {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
 }
 
-a i {
-    color: rgb(49, 49, 49);
+.service-action {
+  display: flex;
+  justify-content: flex-end;
 }
 
-.fa-facebook-square {
-    position: fixed;
-    bottom: 30px;
-    right: 20px;
+/* Editorial Content */
+.home-editorial {
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
 }
 
-.fa-instagram {
-    position: fixed;
-    bottom: 30px;
-    right: 60px;
+.intro-banner {
+  max-inline-size: 760px;
+  margin-inline: auto;
+  text-align: center;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
 }
 
-.fa-youtube {
-    position: fixed;
-    bottom: 33px;
-    right: 97px;
+.intro-banner h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-block: 0 1rem;
 }
 
-@media screen and (min-width: 660px) {
-    .ministry_overview h1 {
-        margin-top: 0px;
-    }
-    aside {
-        padding-top: 15px;
-    }
-    .iframe_container {
-        max-height: 45vh;
-    }
-    .carousel-caption {
-        position: absolute;
-        bottom: 3.8rem;
-    }
-    li {
-        display: inline-block;
-        padding: 0 2.1em;
-    }
-    li:not(.last) {
-        border-right: 1px solid #fff;
-    }
+.intro-banner p {
+  font-size: 1.075rem;
+  color: var(--ink-secondary);
 }
 
-@media (min-width: 1100px) {
-    .carousel-caption {
-        position: absolute;
-        bottom: 3.8rem;
-    }
-    .fa-instagram,
-    .fa-facebook-square,
-    .fa-youtube {
-        position: absolute;
-    }
+.ministry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.ministry-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.ministry-card h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  margin-block: 0 1.15rem;
+}
+
+.ministry-card p {
+  color: var(--ink-secondary);
+  margin-block-end: 1.15rem;
+}
+
+.ministry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.recent-event-card {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.recent-event-head h3 {
+  font-size: 1.75rem;
+  margin-block: 0 1rem;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #141a16;
+}
+
+.video-frame iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  display: block;
+}
+
+.recent-event-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.recent-event-foot a {
+  color: var(--accent-terracotta-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recent-event-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Get Involved */
+.involve-section {
+  padding-block: 2.5rem 1rem;
+}
+
+.section-header {
+  text-align: center;
+  max-inline-size: 620px;
+  margin-inline: auto;
+  margin-block-end: 2.25rem;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-block: 0 0.5rem;
+}
+
+.section-header p {
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.involve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.involve-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.involve-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-terracotta);
+}
+
+.involve-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  margin-block-end: 0.75rem;
+}
+
+.involve-card h3 {
+  font-size: 1.45rem;
+  margin-block: 0 0.5rem;
+}
+
+.involve-card p {
+  font-size: 0.925rem;
+  color: var(--ink-secondary);
+  margin-block-end: 1.25rem;
+  flex-grow: 1;
+}
+
+.involve-cta {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-olive);
+}
+
+@media (max-width: 767.98px) {
+  .service-bar-wrap {
+    margin-block-start: 1rem;
+  }
+
+  .service-action {
+    justify-content: flex-start;
+  }
 }

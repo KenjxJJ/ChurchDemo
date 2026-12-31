@@ -1,56 +1,142 @@
-/* You can add global styles to this file, and also import other style files */
-
-.row {
-    margin: auto 0;
+/* Modern Warm-Minimalism Design System */
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-linen: #f2ede4;
+  --bg-deep: #1c2420;
+  --ink-primary: #1f2421;
+  --ink-secondary: #555e58;
+  --ink-muted: #727a74;
+  --accent-terracotta: #b5653b;
+  --accent-terracotta-dark: #944d28;
+  --accent-olive: #2d4a3e;
+  --border-subtle: rgba(31, 36, 33, 0.1);
+  --shadow-soft: 0 12px 32px -8px rgba(28, 36, 32, 0.08);
+  --shadow-hover: 0 20px 44px -12px rgba(28, 36, 32, 0.14);
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
-.container {
-    padding: 0;
-    margin: 0;
-    overflow-x: hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-h1 {
-    font-size: 2rem;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 900;
-    margin: 1.5rem 0;
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.content {
-    border-left: 1px solid rgb(211, 211, 211);
-    border-right: 1px solid rgb(211, 211, 211);
-    background-color: rgb(253, 253, 253);
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
 }
 
-.lg-sub-html>p {
-    font-size: 1.2em;
-    padding: 1.2em auto;
-    text-align: center;
+.page-shell {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-section p {
-    font-size: 1rem;
-    line-height: 1.8rem;
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-block-end: 0.625rem;
 }
 
-@media ( max-width: 576px) {
-    section p {
-        text-align: center;
-    }
+.btn-church-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-@media (min-width: 576px) {
-    .container {
-        max-width: 100%;
-    }
+.btn-church-primary:hover {
+  background-color: var(--accent-terracotta-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(181, 101, 59, 0.45);
 }
 
-@media (min-width: 1100px) {
-    .container {
-        max-width: 1100px;
-        margin: 0 auto;
-        position: relative;
-    }
+.btn-church-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border: 1.5px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-church-outline:hover {
+  border-color: var(--ink-primary);
+  background-color: rgba(31, 36, 33, 0.04);
+  color: var(--ink-primary);
+}
+
+:is(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  max-inline-size: min(92dvw, 600px);
+  max-block-size: 88dvh;
+  box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(20, 26, 22, 0.58);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lg-sub-html h2,
+.lg-sub-html > p {
+  color: #ffffff;
+}
+
+.lg-sub-html > p {
+  font-size: 1.05rem;
+  text-align: center;
 }
