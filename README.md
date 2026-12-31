@@ -17,6 +17,6 @@ npm start        # http://localhost:4200/
 npm run build
 ```
 
-## Deployment
+## Contributing & Deployment
 
-Pushes to `master` automatically build and deploy to GitHub Pages via GitHub Actions.
+Create a feature branch and open a Pull Request against `main`. Merges to `main` automatically build and deploy to GitHub Pages via GitHub Actions.
