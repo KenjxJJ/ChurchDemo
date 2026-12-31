@@ -200,21 +200,50 @@
   justify-content: flex-end;
 }
 
-/* Editorial Content */
+/* Editorial Content + Three.js Backdrop + Pinned Story */
+.home-editorial-wrap {
+  position: relative;
+  overflow: clip;
+}
+
+.dust-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .home-editorial {
+  position: relative;
+  z-index: 1;
   padding-block: clamp(3rem, 6vw, 5rem) 2rem;
 }
 
-.intro-banner {
-  max-inline-size: 760px;
-  margin-inline: auto;
-  text-align: center;
-  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
 }
 
-.intro-banner h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+@media (min-width: 992px) {
+  .story-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3.5rem;
+  }
+}
+
+.intro-banner {
+  max-inline-size: 560px;
+}
+
+.squeeze-heading {
+  font-size: clamp(2.15rem, 4.2vw, 3.25rem);
   margin-block: 0 1rem;
+  transform-origin: left center;
+  will-change: transform, letter-spacing;
 }
 
 .intro-banner p {
@@ -222,11 +251,9 @@
   color: var(--ink-secondary);
 }
 
-.ministry-grid {
+.story-cards-col {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
-  align-items: start;
 }
 
 .ministry-card {
