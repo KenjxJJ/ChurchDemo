@@ -71,7 +71,7 @@
 .events-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .event-card {
@@ -80,7 +80,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: clamp(1.85rem, 3vw, 2.4rem);
   box-shadow: var(--shadow-soft);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

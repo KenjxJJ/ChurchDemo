@@ -21,7 +21,7 @@
 .work-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .work-card {
@@ -30,7 +30,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: clamp(2rem, 3.5vw, 2.65rem);
   box-shadow: var(--shadow-soft);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
